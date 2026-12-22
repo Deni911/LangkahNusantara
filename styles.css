@@ -222,7 +222,7 @@ h1, h2, h3, p { margin: 0; }
   .schedule-item__tag { grid-column:2; justify-self:start; }
   .community__grid { grid-template-columns:1fr; }
   .community__notes { grid-column:auto; }
-  .closing__content h2 { font-size:clamp(72px,20vw,110px); }
+  .closing__content h2 { font-size:clamp(48px,15vw,72px); line-height:.82; overflow-wrap:anywhere; }
   .closing__details { align-items:flex-start; flex-direction:column; }
   .site-footer { grid-template-columns:1fr; }
   .site-footer nav { justify-content:flex-start; }
