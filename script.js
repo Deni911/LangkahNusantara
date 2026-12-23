@@ -16,10 +16,6 @@
   };
 
   menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
-  mobileMenu?.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setMenu(false);
-  });
-
   let lastScroll = 0;
   window.addEventListener('scroll', () => {
     const current = window.scrollY;
@@ -33,8 +29,28 @@
   document.querySelectorAll('.faq-item button').forEach((button) => {
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
+      const answer = button.nextElementSibling;
       button.setAttribute('aria-expanded', String(open));
-      button.nextElementSibling.hidden = !open;
+      answer.classList.toggle('is-open', open);
+      answer.setAttribute('aria-hidden', String(!open));
+      if (window.gsap) {
+        if (open) {
+          gsap.fromTo(answer,
+            { height: 0, opacity: 0 },
+            {
+              height: answer.scrollHeight,
+              opacity: 1,
+              duration: .48,
+              ease: 'power3.out',
+              onComplete: () => gsap.set(answer, { height: 'auto' })
+            }
+          );
+        } else {
+          gsap.killTweensOf(answer);
+          answer.style.removeProperty('height');
+          answer.style.removeProperty('opacity');
+        }
+      }
     });
   });
 
@@ -43,8 +59,12 @@
       const target = document.querySelector(anchor.getAttribute('href'));
       if (!target) return;
       event.preventDefault();
-      if (lenis) lenis.scrollTo(target, { duration: 1.2, offset: -78 });
-      else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      const fromMobileMenu = anchor.closest('#menu-mobile');
+      if (fromMobileMenu) setMenu(false);
+      requestAnimationFrame(() => {
+        if (lenis) lenis.scrollTo(target, { duration: 1.2, offset: -78 });
+        else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
     });
   });
 

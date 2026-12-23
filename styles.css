@@ -164,7 +164,8 @@ h1, h2, h3, p { margin: 0; }
 .faq-item i::before,.faq-item i::after { content:""; position:absolute; width:12px; height:2px; left:5px; top:10px; background:var(--ink); transition:transform .3s; }
 .faq-item i::after { transform:rotate(90deg); }
 .faq-item button[aria-expanded=true] i::after { transform:rotate(0); }
-.faq-item [hidden] { display:none; }
+.faq-item div { max-height:0; overflow:hidden; opacity:0; transition:max-height .48s cubic-bezier(.22,.61,.36,1), opacity .32s ease-out; }
+.faq-item div.is-open { max-height:500px; opacity:1; }
 .faq-item div p { max-width:680px; padding:0 55px 28px 0; }
 
 .closing { position:relative; min-height:100svh; overflow:hidden; background:var(--ink); color:var(--paper); }
